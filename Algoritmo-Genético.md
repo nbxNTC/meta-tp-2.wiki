@@ -13,3 +13,5 @@ Para a construção do nosso algoritmo genético, foi necessário escolher algun
   - **One point:** Neste método, inicialmente um número aleatório é gerado entre 1 e o valor da quantidade de características que os pais possuem subtraído de 1. Este valor gerado indicará qual será o ponto de corte no qual dividiremos a primeira parte do corte das características do pai 1 para o filho 1 e o resto para o filho 2, e a primeira parte do corte das características do pai 2 para o filho 2 e o resto para o filho 1.
 
 ## Etapa de mutação
+  Por fim, na etapa de mutação, nós escolhemos apenas um método para a estruturação do nosso algoritmo:
+  - **Uniform:** Neste método, inicialmente um número aleatório é gerado entre 0 e o valor da quantidade de características que o indivíduo possui subtraído de 1. Um valor de pertubação é gerado aleatoriamente, considerando os valores máximo previamente definidos para esta pertubação. Esta pertubação poderá ser somada ou subtraída ao valor da característica. Por fim, esta pertubação é feita na característica que possui o seu index igual ao primeiro valor gerado aleatoriamente.
