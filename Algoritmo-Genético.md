@@ -1,5 +1,3 @@
-# Algoritmo Genético
-
 Para a construção do nosso algoritmo genético, foi necessário escolher alguns métodos para cada uma das etapas, que são: Seleção, Cruzamento e Mutação. Em seguida vamos explicar como cada uma dessas etapas foi estruturada.
 
 ## Etapa de seleção
