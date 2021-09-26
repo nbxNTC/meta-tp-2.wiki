@@ -48,7 +48,9 @@ Os dados dos melhores indivíduos obtidos nas 30 execuções individuais são ex
 O Boxplot das execuções é exibido abaixo:
 
 ![Benchmark 2](https://github.com/nbxNTC/meta-tp-2/blob/master/results/images/boxplot1.png?raw=true)
-(DISCUSSÃO)
+É possível notar que a primeira configuração teve um desempenho melhor em geral, com uma quantidade maior de indivíduos, e a seleção de tamanho relativamente menor, o que torna a população mais homogênea, tornado o espaço de busca levemente menor e mais sucetível a uma convergência prematura. Com isso, o melhor indivíduo de todas as 60 execuções foi encontrado na configuração b, mesmo que tenha uma população menor, o que indica que a diversidade nesse problema é um ponto mais importante.
+
+O desvio padrão da segunda configuração indica que foi execuções "mais aleatórias", e pode ter um certo nível de randomismo associado a este melhor indivíduo, uma vez que a média da segunda configuração foi bem pior.
 
 ### Melhores Indivíduos Encontrados
 Os melhores indivíduos encontrados para 1.a e 1.b respectivamente foram:
@@ -105,7 +107,9 @@ Os dados dos melhores indivíduos obtidos nas 30 execuções individuais são ex
 O Boxplot das execuções é exibido abaixo:
 
 ![Benchmark 2](https://github.com/nbxNTC/meta-tp-2/blob/master/results/images/boxplot2.png?raw=true)
-(DISCUSSÃO)
+O cenário neste benchmark é bem parecido com o do primeiro, já que a diferença entre os parâmetros são os mesmos. Porém é possível notar que o desempenho do primeiro foi extremamente melhor em praticamente todos os quesitos. A quantidade de indivíduos afeta muito mais em problemas mais difíceis, com mais restrições e função fitness complexa, o que indica que a quantidade de membros na geração afeta mais do que a diversidade de valores genotípicos do que no primeiro problema.
+
+O fator randômico também diminui muito em problemas complexos, principalmente naqueles que não é trivial validar se o resultado é bom ou não para fazer ajustes de parâmetros.
 
 ### Melhores Indivíduos Encontrados
 Os melhores indivíduos encontrados para 2.a e 2.b respectivamente foram:
