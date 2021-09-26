@@ -132,16 +132,52 @@ while True:
           offspring.append(individual_02)
 ```
 
-
+Após isso, percorremos todos os individuos que foram gerados e verificamos se haverá uma mutação em cada um deles. Para isso, geramos um número aleatório entre 0 e 1 e caso esse número seja menor que a constante *MUTATION_RATE*, a mutação será realizada. Em seguida, calculamos os valores de fitness e da função objetivo de cada um destes indivíduos e percorreremos toda essa população verificando se algum fitness foi gerado com valor *None*, e caso o indivíduo tenha esse valor, ele será descartado e um novo indivíduo será gerado no lugar dele. Após isso, geramos algums dados analíticos que serão utilizados para a análise dos resultados, verificamos se a nova geração gerada possui o maior fitness do que a anterior, e caso positivo, armazenamos esse maior valor em uma variável. Por fim, verificamos se o número máximo de gerações foi atingido e caso tenha atingido, encerramos o loop e retornamos o melhor individuo das gerações.
 
 ```python
+    for individual in offspring:
+        if random.uniform(0, 1) < MUTATION_RATE:
+            individual = MUTATION(individual, MAX_NOISE_SIZE)
 
+    evaluate_population(offspring)
+    for i in range(len(offspring)):
+        while offspring[i].fitness is None:
+            offspring[i] = individual_generation(gen=generation.number)
+            evaluate_individual(offspring[i])
+
+    generation = Generation(generation.number + 1, offspring)
+    if debug:
+        generation.print_stats()
+
+    generation.evaluate_stats()
+    best_of_generation = generation.stats["best"]
+    if best_of_run.fitness < best_of_generation.fitness:
+        best_of_run = best_of_generation
+
+    if generation.number == MAX_GENERATION:
+        break
+
+return best_of_run
 ```
 
-```python
-
-```
+Esta foi a declaração do nosso algoritmo, e por fim, vamos mostrar como realizamos as 30 execuções dos algoritmos. Basicamente utilizamos um *for* com 30 iterações que irá executar a função *run* e irá armazenar em um array todos os melhores indivíduos de cada iteração. Por fim utilizamos esses dados para salvar em um arquivo que será utilizado para análise dos resultados.
 
 ```python
+# EXECUCOES
+best_of_runs = []
+for i in range(30):
+    print("Run {}".format(i))
+    best_of_run = run(i)
 
+    bof = {
+        "fitness": best_of_run.fitness,
+        "objective_function_value": best_of_run.objective_function_value,
+        "value": str(best_of_run.value),
+        "generation": str(best_of_run.generation),
+        "run": i,
+    }
+    best_of_runs.append(bof)
+
+df = pd.DataFrame(best_of_runs)
+df.to_json("./results/1_a_{}.json".format(datetime.datetime.now().isoformat()))
 ```
